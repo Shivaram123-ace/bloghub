@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Explore — BlogHub{% endblock %}
+{% block content %}
+<div class="page-grid">
+  <section class="feed-column">
+    <header class="page-header"><div><p class="eyebrow">Discover</p><h1>Explore</h1></div></header>
+    <h2 class="section-title">People to follow</h2>
+    <div class="people-grid">
+      {% for person in people %}
+      <article class="person-card"><div class="avatar">{{ person.full_name[:1]|upper }}</div><div><a href="{{ url_for('profile', username=person.username) }}"><strong>{{ person.full_name }}</strong></a><small>@{{ person.username }}</small></div><form method="post" action="{{ url_for('toggle_follow', username=person.username) }}"><button class="button ghost small" type="submit">{{ 'Following' if current_user.following.filter_by(id=person.id).first() else 'Follow' }}</button></form></article>
+      {% else %}
+      <p>No other users yet.</p>
+      {% endfor %}
+    </div>
+    <h2 class="section-title">Latest conversations</h2>
+    {% for post in posts %}
+    <article class="post-card">
+      <div class="avatar">{{ post.author.full_name[:1]|upper }}</div>
+      <div class="post-main"><div class="post-meta"><a href="{{ url_for('profile', username=post.author.username) }}"><strong>{{ post.author.full_name }}</strong> <span>@{{ post.author.username }}</span></a></div><a class="post-body" href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.body }}</a></div>
+    </article>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

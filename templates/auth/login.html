@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in — BlogHub{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-panel"><a class="brand" href="/"><span>B</span>BlogHub</a><h1>Welcome back.</h1><p>Continue the conversation.</p></section>
+  <section class="auth-card">
+    <h2>Sign in</h2>
+    <form method="post" class="auth-form">
+      <label>Username or email<input name="identity" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button primary" type="submit">Sign in</button>
+    </form>
+    <div class="auth-links"><a href="{{ url_for('otp_login') }}">Sign in with email OTP</a><a href="{{ url_for('register') }}">Create account</a></div>
+  </section>
+</div>
+{% endblock %}

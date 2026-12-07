@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Post — BlogHub{% endblock %}
+{% block content %}
+<div class="page-grid">
+  <section class="feed-column">
+    <a class="back-link" href="{{ url_for('feed') }}">← Back</a>
+    <article class="post-card detail-card">
+      <div class="avatar">{{ post.author.full_name[:1]|upper }}</div>
+      <div class="post-main">
+        <div class="post-meta"><a href="{{ url_for('profile', username=post.author.username) }}"><strong>{{ post.author.full_name }}</strong> <span>@{{ post.author.username }}</span></a><time>{{ post.created_at.strftime('%B %d, %Y') }}</time></div>
+        <p class="detail-body">{{ post.body }}</p>
+        <button class="like-button {{ 'liked' if current_user in post.liked_by }}" data-post="{{ post.id }}">♡ <span>{{ post.liked_by|length }}</span></button>
+      </div>
+    </article>
+    <section class="comments">
+      <h2>Replies</h2>
+      <form method="post" action="{{ url_for('add_comment', post_id=post.id) }}" class="comment-form"><div class="avatar">{{ current_user.full_name[:1]|upper }}</div><input name="body" maxlength="1000" placeholder="Write a reply..." required><button class="button primary small" type="submit">Reply</button></form>
+      {% for comment in comments %}
+      <article class="comment"><div class="avatar">{{ comment.author.full_name[:1]|upper }}</div><div><div><strong>{{ comment.author.full_name }}</strong> <span>@{{ comment.author.username }}</span></div><p>{{ comment.body }}</p></div></article>
+      {% endfor %}
+    </section>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/social.js') }}"></script>{% endblock %}

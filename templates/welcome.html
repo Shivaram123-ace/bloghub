@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome">
+  <div class="welcome-copy">
+    <a class="brand" href="/"><span>B</span>BlogHub</a>
+    <h1>Ideas deserve<br><em>good conversation.</em></h1>
+    <p>A thoughtful social network for writers and readers. Share text, build a following, and connect directly.</p>
+    <div class="welcome-actions">
+      <a class="button primary" href="{{ url_for('register') }}">Create account</a>
+      <a class="button ghost" href="{{ url_for('login') }}">Sign in</a>
+    </div>
+  </div>
+  <div class="welcome-card">
+    <div class="mini-post">
+      <div class="post-author"><div class="avatar">M</div><div><strong>Maya Chen</strong><small>@maya · just now</small></div></div>
+      <p>Good writing begins with a sentence honest enough to make you pause. What are you working on today?</p>
+      <div class="post-stats">♡ 248 &nbsp;&nbsp; ◯ 31</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

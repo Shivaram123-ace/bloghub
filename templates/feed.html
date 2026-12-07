@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Home — BlogHub{% endblock %}
+{% block content %}
+<div class="page-grid">
+  <section class="feed-column">
+    <header class="page-header"><div><p class="eyebrow">Your network</p><h1>Home</h1></div></header>
+    <form class="composer" method="post" action="{{ url_for('create_post') }}">
+      <div class="composer-head"><div class="avatar">{{ current_user.full_name[:1]|upper }}</div><textarea name="body" maxlength="5000" rows="3" placeholder="Share a thought..." required></textarea></div>
+      <div class="composer-actions"><span id="charCount">0 / 5000</span><button class="button primary small" type="submit">Publish</button></div>
+    </form>
+    <div class="post-list">
+      {% for post in posts %}
+      <article class="post-card" id="post-{{ post.id }}">
+        <div class="avatar">{{ post.author.full_name[:1]|upper }}</div>
+        <div class="post-main">
+          <div class="post-meta"><a href="{{ url_for('profile', username=post.author.username) }}"><strong>{{ post.author.full_name }}</strong> <span>@{{ post.author.username }}</span></a><time>{{ post.created_at.strftime('%b %d') }}</time></div>
+          <a class="post-body" href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.body }}</a>
+          <div class="post-actions">
+            <button class="like-button {{ 'liked' if current_user in post.liked_by }}" data-post="{{ post.id }}">♡ <span>{{ post.liked_by|length }}</span></button>
+            <a href="{{ url_for('post_detail', post_id=post.id) }}">◯ {{ post.comments.count() }}</a>
+          </div>
+        </div>
+      </article>
+      {% else %}
+      <div class="empty-card"><h2>Your feed is waiting</h2><p>Follow writers from Explore to see their posts here.</p><a class="button primary small" href="{{ url_for('explore') }}">Explore people</a></div>
+      {% endfor %}
+    </div>
+  </section>
+  <aside class="right-rail"><div class="rail-card"><p class="eyebrow">Community</p><h3>Good ideas travel.</h3><p>Follow new voices, react with a like, and start a thoughtful conversation.</p></div></aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/social.js') }}"></script>
+{% endblock %}

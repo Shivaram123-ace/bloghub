@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ user.full_name }} — BlogHub{% endblock %}
+{% block content %}
+<div class="page-grid">
+  <section class="feed-column">
+    <header class="profile-header">
+      <div class="profile-avatar">{{ user.full_name[:1]|upper }}</div>
+      <div class="profile-info"><p class="eyebrow">Profile</p><h1>{{ user.full_name }}</h1><span>@{{ user.username }}</span><p>{{ user.bio or 'A BlogHub writer.' }}</p><div class="profile-counts"><strong>{{ posts|length }} posts</strong><strong>{{ followers }} followers</strong><strong>{{ following }} following</strong></div></div>
+      {% if user.id == current_user.id %}
+      <a class="button ghost small" href="{{ url_for('explore') }}">Find people</a>
+      {% else %}
+      <div class="profile-actions"><form method="post" action="{{ url_for('toggle_follow', username=user.username) }}"><button class="button primary small" type="submit">{{ 'Following' if current_user.following.filter_by(id=user.id).first() else 'Follow' }}</button></form><a class="button ghost small" href="{{ url_for('conversation', user_id=user.id) }}">Message</a></div>
+      {% endif %}
+    </header>
+    {% for post in posts %}
+    <article class="post-card"><div class="avatar">{{ user.full_name[:1]|upper }}</div><div class="post-main"><div class="post-meta"><strong>{{ user.full_name }}</strong><time>{{ post.created_at.strftime('%b %d') }}</time></div><a class="post-body" href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.body }}</a>{% if post.user_id == current_user.id %}<form method="post" action="{{ url_for('delete_post', post_id=post.id) }}" onsubmit="return confirm('Delete this post?')"><button class="text-button" type="submit">Delete</button></form>{% endif %}</div></article>
+    {% else %}<div class="empty-card"><h2>No posts yet</h2></div>{% endfor %}
+  </section>
+</div>
+{% endblock %}

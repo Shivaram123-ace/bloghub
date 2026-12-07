@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Join BlogHub{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-panel"><a class="brand" href="/"><span>B</span>BlogHub</a><h1>Join the conversation.</h1><p>Create your writing profile.</p></section>
+  <section class="auth-card">
+    <h2>Create account</h2>
+    <form method="post" class="auth-form">
+      <label>Full name<input name="full_name" autocomplete="name" required></label>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Password<input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+      <label>Confirm password<input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required></label>
+      <button class="button primary" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already a member? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </section>
+</div>
+{% endblock %}

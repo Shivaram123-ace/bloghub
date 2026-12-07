@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Chat with {{ other.full_name }} — BlogHub{% endblock %}
+{% block content %}
+<div class="chat-layout">
+  <header class="chat-header"><a class="back-link" href="{{ url_for('messages') }}">←</a><div class="avatar">{{ other.full_name[:1]|upper }}</div><div><strong>{{ other.full_name }}</strong><small>@{{ other.username }}</small></div><div class="call-actions"><button id="voiceCall" class="icon-button" title="Voice call">📞</button><button id="videoCall" class="icon-button" title="Video call">🎥</button></div></header>
+  <div class="chat-messages" id="chatMessages">
+    {% for message in messages %}
+    <div class="message {{ 'mine' if message.sender_id == current_user.id else '' }}"><p>{{ message.body }}</p><time>{{ message.created_at.strftime('%H:%M') }}</time></div>
+    {% endfor %}
+  </div>
+  <form class="chat-composer" id="chatForm"><input id="messageInput" maxlength="4000" placeholder="Write a message..." autocomplete="off" required><button type="submit">Send</button></form>
+</div>
+<div class="call-overlay" id="callOverlay" hidden><div class="call-modal"><h2 id="callTitle">Calling…</h2><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video><button id="endCall" class="button danger">End call</button></div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+window.BLOGHUB_CHAT = {conversationId: {{ conversation.id }}, recipientId: {{ other.id }}, currentUserId: {{ current_user.id }}};
+</script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

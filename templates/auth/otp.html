@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Email OTP — BlogHub{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-panel"><a class="brand" href="/"><span>B</span>BlogHub</a><h1>Passwordless.</h1><p>A secure code, sent to your inbox.</p></section>
+  <section class="auth-card">
+    <h2>Email OTP login</h2>
+    <form method="post" class="auth-form">
+      <label>Email<input type="email" name="email" value="{{ email or '' }}" required></label>
+      {% if email %}
+      <label>6-digit code<input name="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required></label>
+      <button class="button primary" type="submit">Verify and sign in</button>
+      {% else %}
+      <button class="button primary" type="submit">Send login code</button>
+      {% endif %}
+    </form>
+    <p class="auth-switch"><a href="{{ url_for('login') }}">Use password instead</a></p>
+  </section>
+</div>
+{% endblock %}
