@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bloghub
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class gthread --workers 1 --threads 20 --timeout 120 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bloghub-db
+          property: connectionString
+      - key: RENDER
+        value: "true"
+
+databases:
+  - name: bloghub-db
+    plan: free

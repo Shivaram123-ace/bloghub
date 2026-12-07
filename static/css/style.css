@@ -65,6 +65,7 @@ button, input, textarea { font: inherit; }
 .welcome-copy h1 em { color: var(--green); font-weight: 400; }
 .welcome-copy > p { max-width: 540px; color: var(--muted); line-height: 1.7; font-size: 18px; }
 .welcome-actions { display: flex; gap: 12px; margin-top: 20px; }
+.welcome-footer { display: flex; gap: 18px; margin-top: 28px; color: var(--muted); font-size: 13px; }
 .welcome-card { display: grid; place-items: center; }
 .mini-post { width: min(390px, 70%); background: white; border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 24px 70px rgba(48,78,57,.12); transform: rotate(-2deg); }
 .post-author { display: flex; gap: 12px; align-items: center; }
@@ -142,6 +143,10 @@ button, input, textarea { font: inherit; }
 .error-page { min-height: 100vh; display: grid; place-content: center; text-align: center; }
 .error-page span { color: var(--green); font-size: 80px; font-family: Georgia, serif; }
 .error-page h1 { font-family: Georgia, serif; }
+.info-page { max-width: 760px; margin: 0 auto; min-height: 100vh; padding: 64px 28px; }
+.info-page h1 { margin-top: 80px; font-family: Georgia, serif; font-size: 52px; }
+.info-page h2 { margin-top: 36px; font-family: Georgia, serif; }
+.info-page p { color: var(--muted); line-height: 1.75; }
 
 @media (max-width: 900px) {
   .sidebar { width: 72px; padding-inline: 12px; }

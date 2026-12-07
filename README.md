@@ -32,3 +32,7 @@ Without SMTP credentials, OTP codes are printed in the server log and shown temp
 ## Calls
 
 Calls use browser WebRTC. STUN is used for basic NAT traversal; production deployments behind restrictive networks should add TURN credentials.
+
+## Deployment
+
+The repository includes `render.yaml` and a production Gunicorn entrypoint. Connect the GitHub repository to Render, provision the included PostgreSQL database, and set `SECRET_KEY` plus optional SMTP variables.
